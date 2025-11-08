@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: workflow-nexus-api
+    env: docker
+    plan: free
+    buildCommand: docker build -t workflow-nexus-api .
+    startCommand: /app/scripts/entrypoint.sh
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        value: ${WORKFLOW_DB_URL}
+      - key: REDIS_URL
+        value: ${WORKFLOW_REDIS_URL}
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PASSWORD_HASH_SCHEME
+        value: bcrypt
+      - key: LOG_JSON
+        value: true
+      - key: ENABLE_RATE_LIMITING
+        value: true
+      - key: RATE_LIMIT
+        value: 200/minute
+
+  - type: worker
+    name: workflow-nexus-celery
+    env: docker
+    plan: free
+    buildCommand: docker build -t workflow-nexus-worker .
+    startCommand: celery -A app.worker.celery_app worker --loglevel=info
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        value: ${WORKFLOW_DB_URL}
+      - key: REDIS_URL
+        value: ${WORKFLOW_REDIS_URL}
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PASSWORD_HASH_SCHEME
+        value: bcrypt
+
+# Define environment-level variables (set in Render dashboard or via terraform)
+envVars:
+  - key: WORKFLOW_DB_URL
+    value: postgresql+psycopg2://postgres:password@hostname:5432/workflow
+  - key: WORKFLOW_REDIS_URL
+    value: redis://redis-host:6379/0

@@ -1,0 +1,61 @@
+version: '3.8'
+
+x-networks: &default-networks
+  networks:
+    - backend
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/workflow
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+    restart: unless-stopped
+    <<: *default-networks
+
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: workflow
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    <<: *default-networks
+
+  redis:
+    image: redis:6
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    <<: *default-networks
+
+  celery_worker:
+    build: .
+    command: celery -A app.worker.celery_app worker --loglevel=info
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/workflow
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis
+      - db
+    restart: unless-stopped
+    <<: *default-networks
+
+volumes:
+  postgres_data:
+
+networks:
+  backend:

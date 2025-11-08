@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pytest_cache/
+.venv/
+
+# VCS
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Tests & coverage
+app/tests/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local artifacts
+logs/
+docs/coverage-badge.svg
+
+# Env files
+.env
+.env.*

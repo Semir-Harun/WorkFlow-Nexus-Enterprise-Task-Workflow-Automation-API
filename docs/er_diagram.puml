@@ -1,0 +1,10 @@
+@startuml
+entity User { id; email; role }
+entity Project { id; name; owner_id }
+entity Task { id; title; status; project_id; assigned_to }
+entity AutomationRule { id; name; trigger_event; action_type; project_id }
+User ||--o{ Project : owns
+Project ||--o{ Task : contains
+User ||--o{ Task : assigned
+Project ||--o{ AutomationRule : scoped
+@enduml

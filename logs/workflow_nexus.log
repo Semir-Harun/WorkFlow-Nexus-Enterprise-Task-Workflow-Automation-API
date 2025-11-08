@@ -1,0 +1,30 @@
+2025-11-07 21:19:48 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 1 failed: temporary failure | retrying in 0.01s
+2025-11-07 21:19:48 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 2 failed: temporary failure | retrying in 0.02s
+2025-11-07 21:19:48 | INFO     | app.utils.email_sender:send_email_notification:52 - [email sent] To: alice@example.com Subject: Hello (attempt 3)
+2025-11-07 21:20:21 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 1 failed: temporary failure | retrying in 0.01s
+2025-11-07 21:20:21 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 2 failed: temporary failure | retrying in 0.02s
+2025-11-07 21:20:21 | INFO     | app.utils.email_sender:send_email_notification:52 - [email sent] To: alice@example.com Subject: Hello (attempt 3)
+2025-11-07 21:31:04 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 1 failed: temporary failure | retrying in 0.01s
+2025-11-07 21:31:04 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 2 failed: temporary failure | retrying in 0.02s
+2025-11-07 21:31:04 | INFO     | app.utils.email_sender:send_email_notification:52 - [email sent] To: alice@example.com Subject: Hello (attempt 3)
+2025-11-07 21:35:18 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 1 failed: temporary failure | retrying in 0.01s
+2025-11-07 21:35:18 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 2 failed: temporary failure | retrying in 0.02s
+2025-11-07 21:35:18 | INFO     | app.utils.email_sender:send_email_notification:52 - [email sent] To: alice@example.com Subject: Hello (attempt 3)
+2025-11-07 21:36:51 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 1 failed: temporary failure | retrying in 0.01s
+2025-11-07 21:36:51 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 2 failed: temporary failure | retrying in 0.02s
+2025-11-07 21:36:51 | INFO     | app.utils.email_sender:send_email_notification:52 - [email sent] To: alice@example.com Subject: Hello (attempt 3)
+2025-11-07 21:43:11 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 1 failed: temporary failure | retrying in 0.01s
+2025-11-07 21:43:11 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 2 failed: temporary failure | retrying in 0.02s
+2025-11-07 21:43:11 | INFO     | app.utils.email_sender:send_email_notification:52 - [email sent] To: alice@example.com Subject: Hello (attempt 3)
+2025-11-07 21:55:21 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 1 failed: temporary failure | retrying in 0.01s
+2025-11-07 21:55:21 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 2 failed: temporary failure | retrying in 0.02s
+2025-11-07 21:55:21 | INFO     | app.utils.email_sender:send_email_notification:52 - [email sent] To: alice@example.com Subject: Hello (attempt 3)
+2025-11-07 21:58:29 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 1 failed: temporary failure | retrying in 0.01s
+2025-11-07 21:58:29 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 2 failed: temporary failure | retrying in 0.02s
+2025-11-07 21:58:30 | INFO     | app.utils.email_sender:send_email_notification:52 - [email sent] To: alice@example.com Subject: Hello (attempt 3)
+2025-11-07 22:02:36 | INFO     | app.main:<module>:134 - Metrics enabled: /metrics endpoint exposed
+2025-11-07 22:10:21 | INFO     | app.main:<module>:134 - Metrics enabled: /metrics endpoint exposed
+2025-11-07 22:10:49 | INFO     | app.main:<module>:134 - Metrics enabled: /metrics endpoint exposed
+2025-11-07 22:10:49 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 1 failed: temporary failure | retrying in 0.01s
+2025-11-07 22:10:49 | WARNING  | app.utils.email_sender:send_email_notification:61 - Email send attempt 2 failed: temporary failure | retrying in 0.02s
+2025-11-07 22:10:49 | INFO     | app.utils.email_sender:send_email_notification:52 - [email sent] To: alice@example.com Subject: Hello (attempt 3)
